@@ -11,7 +11,7 @@ From basic arithmetic operations to trigonometric functions, logarithms, and mor
 
 ## Demo
 
-[Online Demo](https://htmlpreview.github.io/?https://github.com/GeisielMelo/Calculator/blob/main/index.html) using [BitBucket HTML Preview](https://htmlpreview.github.io/).
+[Online Demo](https://calculator-html-css-js-six.vercel.app)
 
 > **Note**: This demo is being loaded through a third-party preview page, which may cause loading issues. For the best experience, please refer to the setup section.
 
