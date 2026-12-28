@@ -10,6 +10,8 @@ for (let i=0; i<numberOfButtons; i++) {
 // Variables.
 var expression = "0";
 var lastExpression = "";
+// True while the screen shows a result, so the next number starts a new calculation.
+var isResult = false;
 
 ///////////////////////////////////////////////////////////////////////////////
 //                       Action on Button pressed                            //
@@ -31,10 +33,10 @@ function selectCase(value) {
             inputSignal(value);
             break;
         case "(":
-            writeOnScreen(value);
-            writeExpressionOnVar(value);
+            inputNumber(value);
             break;
         case ")":
+            isResult = false;
             writeOnScreen(value);
             writeExpressionOnVar(value);
             break;
@@ -49,7 +51,7 @@ function selectCase(value) {
         case "=":
             try {
                 writeLastExpression(expression);
-                showEvaluation();
+                showResult(evalExpression());
                 showLastExpression(lastExpression);
             } catch (error) {
                 showError();
@@ -63,8 +65,7 @@ function selectCase(value) {
 
 
         case "0":
-            writeOnScreen(value);
-            writeExpressionOnVar(value);
+            inputNumber(value)
             break;
         case "1":
             inputNumber(value)
@@ -95,57 +96,48 @@ function selectCase(value) {
             break;
 
 
-        case "TAM":
+        case "TAN":
             text = getTextOnScreen();
             calc = evalTAN(text);
-            setNumber(calc);
-            writeExpressionOnVar(calc);
+            showResult(calc);
             break;
         case "SIN":
             text = getTextOnScreen();
             calc = evalSIN(text);
-            setNumber(calc);
-            writeExpressionOnVar(calc);
+            showResult(calc);
             break;
         case "COS":
             text = getTextOnScreen();
             calc = evalCOS(text);
-            setNumber(calc);
-            writeExpressionOnVar(calc);
+            showResult(calc);
             break;
         case "SQRT":
             text = getTextOnScreen();
             calc = evalSQRT(text);
-            setNumber(calc);
-            writeExpressionOnVar(calc);
+            showResult(calc);
             break;
         case "LOG":
             text = getTextOnScreen();
             calc = evalLOG(text);
-            setNumber(calc);
-            writeExpressionOnVar(calc);
+            showResult(calc);
             break;
         case "LOG10":
             text = getTextOnScreen();
             calc = evalLOG10(text);
-            setNumber(calc);
-            writeExpressionOnVar(calc);
+            showResult(calc);
             break;
         case "RAD":
             text = getTextOnScreen();
             calc = evalRAD(text);
-            setNumber(calc);
-            writeExpressionOnVar(calc);
+            showResult(calc);
             break;
         case "E":
             calc = evalE();
-            setNumber(calc);
-            writeExpressionOnVar(calc);
+            showResult(calc);
             break;
         case "PI":
             calc =  evalPI();
-            setNumber(calc);
-            writeExpressionOnVar(calc);
+            showResult(calc);
             break;
         case "DEL":
                 deleteLastChar();
@@ -161,6 +153,7 @@ function selectCase(value) {
 
 // input signal.
 function inputSignal(value) {
+    isResult = false;
     if (isSignalPressed()) {
         setSignal(value);
     return;
@@ -172,12 +165,13 @@ function inputSignal(value) {
 
 // input number
 function  inputNumber(value) {
-    if (expression === "0") {
-        setNumber(value);
-    } else {
-        writeOnScreen(value);
+    if (isResult) {
+        expression = "";
+        isResult = false;
     }
-    writeExpressionOnVar(value);
+    // A number can't keep a zero on the left: JavaScript would read 010 as 8.
+    expression = expression.replace(/(^|[^\d.])0$/, "$1") + value;
+    document.getElementById("screen-bottom").innerHTML = expression;
 }
 
 // Show pressed button on screen.
@@ -190,9 +184,11 @@ function showLastExpression(value) {
     return document.getElementById("screen-top").innerHTML = value;
 }
 
-// Show Evaluation.
-function  showEvaluation() {
-    return document.getElementById("screen-bottom").innerHTML = evalExpression();
+// Show a result and continue the calculation from it.
+function  showResult(value) {
+    expression = String(value);
+    isResult = true;
+    document.getElementById("screen-bottom").innerHTML = expression;
 }
 
 // Set signal
@@ -200,12 +196,6 @@ function setSignal(value) {
     expression = expression.slice(0, -1).concat(value);
     document.getElementById("screen-bottom").innerHTML = expression;
     return;
-}
-
-// Set Number 1~9 if expression is 0.
-function setNumber(value) {
-    expression = "";
-    document.getElementById("screen-bottom").innerHTML = value;
 }
 
 
@@ -251,6 +241,7 @@ function isLeftParenthesis() {
 
 // Reset expressions.
 function resetExpression() {
+    isResult = false;
     return expression = "0";
 }
 function resetLastExpression() {
@@ -265,7 +256,8 @@ function  clearScreen() {
 
 // Delete last char.
 function deleteLastChar() {
-    if (getTextOnScreen() === "NaN" || getTextOnScreen() === "-Infinity") {
+    isResult = false;
+    if (["NaN", "Infinity", "-Infinity"].includes(getTextOnScreen())) {
         expression = "0";
     } else if (expression.length === 1) {
         expression = "0";
@@ -300,7 +292,8 @@ function evalTAN(value) {
 
 // SIN
 function evalSIN(value){
-    return Math.sin(value);
+    const radians = value * (Math.PI/180);
+    return Math.sin(radians);
 }
 
 // COS
