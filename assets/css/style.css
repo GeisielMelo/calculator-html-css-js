@@ -28,9 +28,7 @@ html {
     align-items: center;
     justify-content: space-around;
 
-    padding: 5rem;
-    width: 15rem;
-    height: 19rem;
+    padding: 1.5rem;
     background-color: #8D7B68;
     background-image: linear-gradient(to top, #8D7B68, #A4907C, #C8B6A6);
     border-radius: 0.5rem;
@@ -130,3 +128,8 @@ html {
 
 
 /**************** Media Quarries ******************/
+@media screen and (max-width: 420px) {
+    .container {
+        padding: 0.5rem 0;
+    }
+}
