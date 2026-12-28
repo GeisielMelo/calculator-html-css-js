@@ -1,60 +1,47 @@
-# Calculator
-Designed to handle complex mathematical functions with ease, making it the perfect tool for students. 
-With a sleek interface and user-friendly design, this calculator makes it easy to perform calculations. 
-From basic arithmetic operations to trigonometric functions, logarithms, and more, our calculator has got you covered.
+<p align="center">
+  <img alt="" src="assets/img/icon.svg" width="56" />
+</p>
+<h1 align="center">Scientific Calculator</h1>
+<p align="center">
+  A calculator for the browser, with trigonometry, logarithms and square roots.
+</p>
+<p align="center">
+  <a href="https://calculator-html-css-js-six.vercel.app"><b>Open the site</b></a> ·
+  <a href="https://geisiel.com"><b>Portfolio</b></a>
+</p>
 
+<p align="center">
+  <img alt="The calculator showing 60 as the result of (12+8)*3" src="imgCalculator.png" width="720" />
+</p>
 
-## Screenshots
+I started it in a course as a basic calculator and added the scientific functions later.
 
-![App Screenshot](https://github.com/GeisielMelo/Calculator/blob/main/imgCalculator.png?raw=true)
+## What the buttons do
 
+The functions work on the number on the screen, so type the number first.
 
-## Demo
+| Button | Result |
+| --- | --- |
+| TAN, SIN, COS | Tangent, sine and cosine of an angle in degrees |
+| RAD | Degrees turned into radians |
+| LOG, LOG10 | Natural and base 10 logarithms |
+| SQRT | Square root |
+| E, PI | The constants e and π |
+| % | Remainder of a division, so `20%6` is 2 |
+| DEL, C | Delete the last character, or clear everything |
 
-[Online Demo](https://calculator-html-css-js-six.vercel.app)
+The small line above the result shows the last calculation. After a result, press an operator to continue from it, or a number to start again.
 
-> **Note**: This demo is being loaded through a third-party preview page, which may cause loading issues. For the best experience, please refer to the setup section.
+The calculator works with clicks and touch, but not with the keyboard.
 
+## Running it
 
-## Features
+Clone the repository and open `index.html` in your browser. There is nothing to install.
 
-- Standard arithmetic operations (addition, subtraction, multiplication, division).
-- Scientific functions (trigonometric functions, logarithmic functions, exponentiation, square root).
-- Parentheses support for complex expressions.
-- History log of previous calculations.
-- User-friendly interface with a clean design.
-
-
-## Tech Stack
-
-- HTML
-- CSS
-- JS
-
-
-## Setup
-
-Clone the project to the desired location on your computer.
 ```bash
-    https://github.com/GeisielMelo/Calculator.git
+git clone https://github.com/GeisielMelo/calculator-html-css-js.git
 ```
-
-```bash
-
-# Extract the file.
-Calculator-main.zip
-
-# Execute.
-open index.html
-```
-
 
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
-
-
-## Authors
-
-- [@GeisielMelo](https://github.com/GeisielMelo)
-
+[MIT](LICENSE)
